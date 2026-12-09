@@ -1,0 +1,843 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Página de vendas do iPhone 13 Pro — projeto de portfólio."
+    >
+
+    <!-- FAVICON DA ABA -->
+    <link rel="icon" href="/favicon.ico?v=2">
+
+    <!-- LOGO APPLE -->
+    <link
+        rel="apple-touch-icon"
+        href="/favicon.ico?v=2"
+    >
+
+    <!-- CSS -->
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+    <!-- LUCIDE -->
+    <script
+        src="https://unpkg.com/lucide@latest"
+        defer
+    ></script>
+
+    <!-- JAVASCRIPT -->
+    <script
+        src="js/script.js"
+        defer
+    ></script>
+
+    <title>iPhone 13 Pro</title>
+</head>
+
+<body>
+
+    <a
+        href="#main-content"
+        class="skip-link"
+    >
+        Pular para o conteúdo
+    </a>
+
+
+    <!-- =====================================================
+         NAVBAR
+         ===================================================== -->
+
+    <header>
+
+        <nav>
+
+            <button
+                id="hamburger"
+                type="button"
+                aria-label="Abrir menu"
+                aria-expanded="false"
+                aria-controls="navbar"
+            >
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+
+
+            <ul id="navbar">
+
+                <li id="logo">
+
+                    <a href="#">
+
+                        <img
+                            src="img/logo_apple.svg"
+                            alt="Apple Store"
+                        >
+
+                    </a>
+
+                </li>
+
+                <li><a href="#">Loja</a></li>
+                <li><a href="#">Mac</a></li>
+                <li><a href="#">iPads</a></li>
+
+                <li>
+                    <a
+                        href="#"
+                        aria-current="page"
+                    >
+                        iPhone
+                    </a>
+                </li>
+
+                <li><a href="#">Watch</a></li>
+                <li><a href="#">AirPods</a></li>
+                <li><a href="#">Só na Apple</a></li>
+                <li><a href="#">Acessórios</a></li>
+                <li><a href="#">Suporte</a></li>
+
+            </ul>
+
+
+            <!-- BOTÃO DARK / LIGHT -->
+
+            <button
+                id="theme-toggle"
+                type="button"
+                aria-label="Alternar para modo escuro"
+                title="Alternar tema"
+            >
+
+                <i
+                    id="theme-icon"
+                    data-lucide="moon"
+                    aria-hidden="true"
+                ></i>
+
+            </button>
+
+        </nav>
+
+    </header>
+
+
+    <!-- =====================================================
+         SUBNAV
+         ===================================================== -->
+
+    <div id="bottom-header">
+
+        <div id="bottom-header-inner">
+
+            <h3>iPhone 13 Pro</h3>
+
+            <div id="bottom-header-links">
+
+                <a href="#main-content">
+                    Visão geral
+                </a>
+
+                <a href="#compare">
+                    Comparar modelos
+                </a>
+
+                <a href="#specs">
+                    Especificações
+                </a>
+
+                <a
+                    href="#buy"
+                    class="btn"
+                >
+                    Comprar
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         RIBBON
+         ===================================================== -->
+
+    <div id="ribbon">
+
+        <p>
+            Pague seu novo iPhone em até 12 parcelas
+            ou economize 10% nos pagamentos à vista.
+            <a href="#">Saiba mais</a>
+        </p>
+
+    </div>
+
+
+    <!-- =====================================================
+         CONTEÚDO PRINCIPAL
+         ===================================================== -->
+
+    <main id="main-content">
+
+        <h1 id="title">
+            iPhone 13 Pro
+        </h1>
+
+        <p id="subtitle">
+            É todo Pro.
+        </p>
+
+        <p id="description">
+
+            O iPhone 13 Pro é uma evolução.
+            Ele traz uma rapidez absurda a tudo o que você faz
+            e vem com novos recursos espetaculares para fotos
+            e vídeos, ideais para atividades diárias ou para
+            trabalho. Tudo em dois tamanhos.
+
+        </p>
+
+
+        <div id="buy">
+
+            <p id="price">
+                A partir de R$ 9.499
+            </p>
+
+            <a
+                href="#"
+                class="btn"
+            >
+                Comprar
+            </a>
+
+        </div>
+
+
+        <!-- =================================================
+             IMAGEM PRINCIPAL DEITADA
+
+             IMAGENS COM "." = DEITADAS
+             ================================================= -->
+
+        <img
+            src="img/iphone.green.png"
+            alt="iPhone 13 Pro na cor Verde-Alpino"
+            id="product-image"
+            decoding="async"
+        >
+
+
+        <p
+            id="buy-note"
+            class="visually-hidden"
+        >
+            Selecione uma cor abaixo para atualizar
+            a imagem do aparelho.
+        </p>
+
+
+        <!-- =================================================
+             SELETOR DE CORES
+             ================================================= -->
+
+        <div id="image-picker">
+
+            <ul>
+
+                <li id="green">
+
+                    <span class="color selected"></span>
+
+                    <span class="description">
+                        Verde-Alpino
+                    </span>
+
+                </li>
+
+
+                <li id="silver">
+
+                    <span class="color"></span>
+
+                    <span class="description">
+                        Prateado
+                    </span>
+
+                </li>
+
+
+                <li id="golden">
+
+                    <span class="color"></span>
+
+                    <span class="description">
+                        Dourado
+                    </span>
+
+                </li>
+
+
+                <li id="grafite">
+
+                    <span class="color"></span>
+
+                    <span class="description">
+                        Grafite
+                    </span>
+
+                </li>
+
+
+                <li id="blue">
+
+                    <span class="color"></span>
+
+                    <span class="description">
+                        Azul-Sierra
+                    </span>
+
+                </li>
+
+            </ul>
+
+        </div>
+
+    </main>
+
+
+    <!-- =====================================================
+         COMPARADOR
+         ===================================================== -->
+
+    <section
+        id="compare"
+        class="reveal"
+    >
+
+        <h2 class="section-title">
+            Qual iPhone é ideal para você?
+        </h2>
+
+
+        <div id="compare-grid">
+
+
+            <!-- =================================================
+                 IPHONE 13 MINI
+                 IMAGEM: SILVER
+                 ================================================= -->
+
+            <article class="compare-card">
+
+                <img
+                    src="img/iphone_silver.png"
+                    alt="iPhone 13 mini na cor prateada"
+                    loading="lazy"
+                    decoding="async"
+                >
+
+                <h3>
+                    iPhone 13 mini
+                </h3>
+
+                <p class="compare-price">
+                    A partir de R$ 5.699
+                </p>
+
+                <ul>
+
+                    <li>
+                        Tela Super Retina XDR de 5,4"
+                    </li>
+
+                    <li>
+                        Câmeras duplas de 12 MP
+                    </li>
+
+                    <li>
+                        Chip A15 Bionic
+                    </li>
+
+                </ul>
+
+                <a
+                    href="#buy"
+                    class="btn btn-outline"
+                >
+                    Comprar
+                </a>
+
+            </article>
+
+
+            <!-- =================================================
+                 IPHONE 13 NORMAL
+                 IMAGEM: GRAFITE
+                 ================================================= -->
+
+            <article class="compare-card">
+
+                <img
+                    src="img/iphone_grafite.png"
+                    alt="iPhone 13 na cor grafite"
+                    loading="lazy"
+                    decoding="async"
+                >
+
+                <h3>
+                    iPhone 13
+                </h3>
+
+                <p class="compare-price">
+                    A partir de R$ 6.699
+                </p>
+
+                <ul>
+
+                    <li>
+                        Tela Super Retina XDR de 6,1"
+                    </li>
+
+                    <li>
+                        Câmeras duplas de 12 MP
+                    </li>
+
+                    <li>
+                        Chip A15 Bionic
+                    </li>
+
+                </ul>
+
+                <a
+                    href="#buy"
+                    class="btn btn-outline"
+                >
+                    Comprar
+                </a>
+
+            </article>
+
+
+            <!-- =================================================
+                 IPHONE 13 PRO - VERDE
+                 ================================================= -->
+
+            <article class="compare-card is-current">
+
+                <span class="compare-badge">
+                    Este modelo
+                </span>
+
+                <img
+                    src="img/iphone_green.png"
+                    alt="iPhone 13 Pro na cor verde"
+                    loading="lazy"
+                    decoding="async"
+                >
+
+                <h3>
+                    iPhone 13 Pro
+                </h3>
+
+                <p class="compare-price">
+                    A partir de R$ 9.499
+                </p>
+
+                <ul>
+
+                    <li>
+                        Tela ProMotion de 6,1" com 120 Hz
+                    </li>
+
+                    <li>
+                        Câmeras triplas de 12 MP com LiDAR
+                    </li>
+
+                    <li>
+                        Chip A15 Bionic com GPU de 5 núcleos
+                    </li>
+
+                </ul>
+
+                <a
+                    href="#buy"
+                    class="btn"
+                >
+                    Comprar
+                </a>
+
+            </article>
+
+
+            <!-- =================================================
+                 IPHONE 13 PRO - AZUL
+                 ================================================= -->
+
+            <article class="compare-card">
+
+                <img
+                    src="img/iphone_blue.png"
+                    alt="iPhone 13 Pro na cor azul"
+                    loading="lazy"
+                    decoding="async"
+                >
+
+                <h3>
+                    iPhone 13 Pro
+                </h3>
+
+                <p class="compare-price">
+                    A partir de R$ 9.499
+                </p>
+
+                <ul>
+
+                    <li>
+                        Tela ProMotion de 6,1" com 120 Hz
+                    </li>
+
+                    <li>
+                        Câmeras triplas de 12 MP com LiDAR
+                    </li>
+
+                    <li>
+                        Chip A15 Bionic com GPU de 5 núcleos
+                    </li>
+
+                </ul>
+
+                <a
+                    href="#buy"
+                    class="btn btn-outline"
+                >
+                    Comprar
+                </a>
+
+            </article>
+
+
+            <!-- =================================================
+                 IPHONE 13 PRO MAX
+                 IMAGEM: GOLDEN
+                 ================================================= -->
+
+            <article class="compare-card">
+
+                <img
+                    src="img/iphone_golden.png"
+                    alt="iPhone 13 Pro Max na cor dourada"
+                    loading="lazy"
+                    decoding="async"
+                >
+
+                <h3>
+                    iPhone 13 Pro Max
+                </h3>
+
+                <p class="compare-price">
+                    A partir de R$ 10.499
+                </p>
+
+                <ul>
+
+                    <li>
+                        Tela ProMotion de 6,7" com 120 Hz
+                    </li>
+
+                    <li>
+                        Câmeras triplas de 12 MP com LiDAR
+                    </li>
+
+                    <li>
+                        Bateria com a maior duração da linha
+                    </li>
+
+                </ul>
+
+                <a
+                    href="#buy"
+                    class="btn btn-outline"
+                >
+                    Comprar
+                </a>
+
+            </article>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         ESPECIFICAÇÕES
+         ===================================================== -->
+
+    <section
+        id="specs"
+        class="reveal"
+    >
+
+        <h2 class="section-title">
+            Especificações lado a lado
+        </h2>
+
+        <div class="table-scroll">
+
+            <table>
+
+                <caption class="visually-hidden">
+                    Comparação de especificações
+                </caption>
+
+                <thead>
+
+                    <tr>
+
+                        <th scope="col">
+                            Especificação
+                        </th>
+
+                        <th scope="col">
+                            iPhone 13 mini
+                        </th>
+
+                        <th scope="col">
+                            iPhone 13
+                        </th>
+
+                        <th scope="col">
+                            iPhone 13 Pro
+                        </th>
+
+                        <th scope="col">
+                            iPhone 13 Pro
+                        </th>
+
+                        <th scope="col">
+                            iPhone 13 Pro Max
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    <tr>
+
+                        <th scope="row">
+                            Tela
+                        </th>
+
+                        <td>
+                            5,4" Super Retina XDR
+                        </td>
+
+                        <td>
+                            6,1" Super Retina XDR
+                        </td>
+
+                        <td>
+                            6,1" ProMotion 120Hz
+                        </td>
+
+                        <td>
+                            6,1" ProMotion 120Hz
+                        </td>
+
+                        <td>
+                            6,7" ProMotion 120Hz
+                        </td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <th scope="row">
+                            Chip
+                        </th>
+
+                        <td>
+                            A15 Bionic
+                        </td>
+
+                        <td>
+                            A15 Bionic
+                        </td>
+
+                        <td>
+                            A15 Bionic
+                        </td>
+
+                        <td>
+                            A15 Bionic
+                        </td>
+
+                        <td>
+                            A15 Bionic
+                        </td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <th scope="row">
+                            Câmeras
+                        </th>
+
+                        <td>
+                            Dupla de 12 MP
+                        </td>
+
+                        <td>
+                            Dupla de 12 MP
+                        </td>
+
+                        <td>
+                            Tripla de 12 MP + LiDAR
+                        </td>
+
+                        <td>
+                            Tripla de 12 MP + LiDAR
+                        </td>
+
+                        <td>
+                            Tripla de 12 MP + LiDAR
+                        </td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <th scope="row">
+                            Bateria
+                        </th>
+
+                        <td>
+                            Até 13h
+                        </td>
+
+                        <td>
+                            Até 19h
+                        </td>
+
+                        <td>
+                            Até 22h
+                        </td>
+
+                        <td>
+                            Até 22h
+                        </td>
+
+                        <td>
+                            Até 28h
+                        </td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <th scope="row">
+                            Armazenamento
+                        </th>
+
+                        <td>
+                            128 GB – 512 GB
+                        </td>
+
+                        <td>
+                            128 GB – 512 GB
+                        </td>
+
+                        <td>
+                            128 GB – 1 TB
+                        </td>
+
+                        <td>
+                            128 GB – 1 TB
+                        </td>
+
+                        <td>
+                            128 GB – 1 TB
+                        </td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <th scope="row">
+                            Preço a partir de
+                        </th>
+
+                        <td>
+                            R$ 5.699
+                        </td>
+
+                        <td>
+                            R$ 6.699
+                        </td>
+
+                        <td>
+                            R$ 9.499
+                        </td>
+
+                        <td>
+                            R$ 9.499
+                        </td>
+
+                        <td>
+                            R$ 10.499
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         FOOTER
+         ===================================================== -->
+
+    <footer id="site-footer">
+
+        <p>
+            Projeto de estudo criado por
+            <strong>João Gabriel da Costa</strong>
+            — não afiliado à Apple Inc.
+        </p>
+
+    </footer>
+
+</body>
+
+</html>
+
