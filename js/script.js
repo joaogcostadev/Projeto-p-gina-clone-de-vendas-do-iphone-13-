@@ -20,15 +20,15 @@ const image =
 
 const imageFiles = {
 
-    green: "img/iphone.green.png",
+    green: "img/iphone.green.webp",
 
-    silver: "img/iphone.silver.png",
+    silver: "img/iphone.silver.webp",
 
-    golden: "img/iphone.golden.png",
+    golden: "img/iphone.golden.webp",
 
-    grafite: "img/iphone.grafite.png",
+    grafite: "img/iphone.grafite.webp",
 
-    blue: "img/iphone.blue.png"
+    blue: "img/iphone.blue.webp"
 
 };
 
@@ -62,6 +62,7 @@ buttons.forEach((button) => {
 
         buttons.forEach((btn) => {
 
+            btn.querySelector("button").setAttribute("aria-pressed", btn === button);
             const color =
                 btn.querySelector(".color");
 
@@ -86,6 +87,7 @@ buttons.forEach((button) => {
 
         const id =
             button.getAttribute("id");
+        document.querySelector("#sel-color").value = id;
 
 
         /*
@@ -456,3 +458,91 @@ themeToggleBtn.addEventListener(
     }
 );
 
+
+/* =========================================================
+   CATÁLOGO: fonte única dos cards, da tabela e da compra
+   ========================================================= */
+const std = { camera: "Dupla de 12 MP", extra: [0, 1000, 3000], storage: ["128 GB", "256 GB", "512 GB"] };
+const pro = { camera: "Tripla de 12 MP + LiDAR", extra: [0, 1000, 3000, 5000], storage: ["128 GB", "256 GB", "512 GB", "1 TB"] };
+const models = [
+    { ...std, name: "iPhone 13 mini", price: 5699, img: "silver", screen: '5,4" Super Retina XDR', chip: "A15 Bionic", battery: "Até 17h" },
+    { ...std, name: "iPhone 13", price: 6699, img: "grafite", screen: '6,1" Super Retina XDR', chip: "A15 Bionic", battery: "Até 19h" },
+    { ...pro, name: "iPhone 13 Pro", price: 9499, img: "green", screen: '6,1" ProMotion 120 Hz', chip: "A15 Bionic (GPU de 5 núcleos)", battery: "Até 22h", current: true },
+    { ...pro, name: "iPhone 13 Pro Max", price: 10499, img: "golden", screen: '6,7" ProMotion 120 Hz', chip: "A15 Bionic (GPU de 5 núcleos)", battery: "Até 28h" }
+];
+const money = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
+const $ = (s) => document.querySelector(s);
+
+$("#compare-grid").innerHTML = models.map((m, i) => `
+    <article class="compare-card${m.current ? " is-current" : ""}">
+        ${m.current ? '<span class="compare-badge">Este modelo</span>' : ""}
+        <img src="img/iphone_${m.img}.webp" alt="${m.name}" loading="lazy">
+        <h3>${m.name}</h3>
+        <p class="compare-price">A partir de ${money(m.price)}</p>
+        <ul><li>Tela ${m.screen}</li><li>Câmeras: ${m.camera}</li><li>${m.chip}</li></ul>
+        <a href="#config" class="btn${m.current ? "" : " btn-outline"}" data-model="${i}">Comprar</a>
+    </article>`).join("");
+
+const rows = [["Tela", "screen"], ["Chip", "chip"], ["Câmeras", "camera"], ["Bateria", "battery"]];
+const row = (title, get) => `<tr><th scope="row">${title}</th>${models.map((m) => `<td>${get(m)}</td>`).join("")}</tr>`;
+$("#specs thead").innerHTML = `<tr><th scope="col">Especificação</th>${models.map((m) => `<th scope="col">${m.name}</th>`).join("")}</tr>`;
+$("#specs tbody").innerHTML = rows.map(([t, k]) => row(t, (m) => m[k])).join("")
+    + row("Armazenamento", (m) => `${m.storage[0]} – ${m.storage.at(-1)}`)
+    + row("Preço a partir de", (m) => money(m.price));
+
+/* =========================================================
+   COMPRA E CARRINHO
+   ========================================================= */
+const selModel = $("#sel-model"), selColor = $("#sel-color"), selStorage = $("#sel-storage");
+const priceNow = () => models[selModel.value].price + models[selModel.value].extra[selStorage.value];
+const options = (list) => list.map((text, i) => new Option(text, i));
+
+selModel.append(...options(models.map((m) => m.name)));
+selColor.append(...Object.entries(colorNames).map(([id, name]) => new Option(name, id)));
+
+function updatePrice() { $("#config-price").textContent = money(priceNow()); }
+function updateModel() {
+    selStorage.replaceChildren(...options(models[selModel.value].storage));
+    updatePrice();
+}
+selModel.addEventListener("change", updateModel);
+selStorage.addEventListener("change", updatePrice);
+selColor.addEventListener("change", () => $(`#${selColor.value} button`).click());
+$("#compare-grid").addEventListener("click", (e) => {
+    const link = e.target.closest("[data-model]");
+    if (!link) return;
+    selModel.value = link.dataset.model;
+    updateModel();
+});
+selModel.value = 2;
+updateModel();
+
+let cart = [];
+try {
+    const saved = JSON.parse(localStorage.getItem("cart"));
+    if (Array.isArray(saved)) cart = saved;
+} catch { /* carrinho começa vazio */ }
+
+function renderCart() {
+    $("#cart-list").innerHTML = cart.map((item, i) => `
+        <li><span>${item.name}</span> <strong>${money(item.price)}</strong>
+        <button type="button" data-remove="${i}" aria-label="Remover ${item.name}">Remover</button></li>`).join("");
+    $("#cart-total").textContent = cart.length
+        ? `Total: ${money(cart.reduce((sum, item) => sum + item.price, 0))}`
+        : "Seu carrinho está vazio.";
+    try { localStorage.setItem("cart", JSON.stringify(cart)); } catch { /* sem armazenamento */ }
+}
+$("#add-cart").addEventListener("click", () => {
+    cart.push({
+        name: `${models[selModel.value].name}, ${colorNames[selColor.value]}, ${models[selModel.value].storage[selStorage.value]}`,
+        price: priceNow()
+    });
+    renderCart();
+});
+$("#cart-list").addEventListener("click", (e) => {
+    const index = e.target.dataset.remove;
+    if (index === undefined) return;
+    cart.splice(index, 1);
+    renderCart();
+});
+renderCart();
